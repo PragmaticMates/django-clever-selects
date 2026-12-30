@@ -3,6 +3,7 @@ function loadChildChoices(parentField, child) {
     var ajaxUrl = valueField.getAttribute("ajax_url");
     var required = child.required;
     var emptyLabel = valueField.getAttribute('empty_label') || '--------';
+    var preselectSingleOption = valueField.getAttribute('preselect_single_option') !== 'false';
 
     var headers = new Headers();
     headers.append("Accept", "application/json");
@@ -19,17 +20,17 @@ function loadChildChoices(parentField, child) {
     fetch(request).then(function(response) {
         return response.json();
     }).then(function(options) {
-        var optionsHTML = "";
+        var newOptions = [];
 
         if (!child[0].hasAttribute("multiple")) {
-            optionsHTML += '<option value="">' + emptyLabel + '</option>';
+            newOptions.push(new Option(emptyLabel, ''));
         }
         options.forEach(([value, label]) => {
-            const selected = required && value != '' && options.length == 1 ? ' selected' : '';
-            optionsHTML += `<option value="${value}"${selected}>${label}</option>`;
+            const selected = preselectSingleOption && required && value != '' && options.length == 1;
+            newOptions.push(new Option(label, value, selected, selected));
         });
 
-        valueField.innerHTML = optionsHTML;
+        valueField.replaceChildren(...newOptions);
         valueField.dispatchEvent(new Event("change"));
         valueField.dispatchEvent(new Event("load"));
         valueField.dispatchEvent(new Event("liszt:updated")); // support for chosen versions < 1.0.0
