@@ -129,6 +129,20 @@ Don't forget to update your urls.py::
 
     url(r'^ajax/custom-chained-view-url/$', AjaxChainedView.as_view(), name='ajax_chained_view'),
 
+Settings
+''''''''
+
+``CLEVER_SELECTS_PRESELECT_SINGLE_OPTION`` (default: ``True``)
+
+When the parent field is changed and only one option is available, it is preselected if the child field is required.
+Set to ``False`` to let the user always pick the option::
+
+    CLEVER_SELECTS_PRESELECT_SINGLE_OPTION = False
+
+A single field can override the setting by the widget attribute (``'true'`` or ``'false'``, as a string)::
+
+    self.fields['model'].widget.attrs['preselect_single_option'] = 'false'
+
 Authors
 -------
 

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.forms.widgets import Select, SelectMultiple
 
 
@@ -28,6 +29,10 @@ class ChainedSelectMixin(object):
             parent_field_id = field_prefix + self.parent_field
 
         context['widget']['attrs']['ajax_url'] = self.ajax_url
+        context['widget']['attrs'].setdefault(
+            'preselect_single_option',
+            'true' if getattr(settings, 'CLEVER_SELECTS_PRESELECT_SINGLE_OPTION', True) else 'false'
+        )
         context['js_parent_field_id'] = parent_field_id
         context['js_chained_id'] = attrs['id']
         return context

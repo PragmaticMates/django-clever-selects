@@ -3,6 +3,7 @@ function loadChildChoices(parentField, child) {
     var ajaxUrl = valueField.getAttribute("ajax_url");
     var required = child.required;
     var emptyLabel = valueField.getAttribute('empty_label') || '--------';
+    var preselectSingleOption = valueField.getAttribute('preselect_single_option') !== 'false';
 
     var headers = new Headers();
     headers.append("Accept", "application/json");
@@ -25,7 +26,7 @@ function loadChildChoices(parentField, child) {
             optionsHTML += '<option value="">' + emptyLabel + '</option>';
         }
         options.forEach(([value, label]) => {
-            const selected = required && value != '' && options.length == 1 ? ' selected' : '';
+            const selected = preselectSingleOption && required && value != '' && options.length == 1 ? ' selected' : '';
             optionsHTML += `<option value="${value}"${selected}>${label}</option>`;
         });
 
